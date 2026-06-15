@@ -6,43 +6,6 @@ This project implements a comprehensive **Football Ticket Booking System** datab
 
 ## 📊 Database Design
 
-### Entity Relationship Diagram (ERD)
-
-The system uses three interconnected tables that model the complete ticket booking workflow:
-
-```
-┌─────────────────────────┐
-│       Users             │
-├─────────────────────────┤
-│ PK: user_id (SERIAL)    │
-│    full_name            │
-│    email (UNIQUE)       │
-│    role                 │
-│    phone_number         │
-└────────────┬────────────┘
-             │ 1
-             │
-             │ (One User)
-             │
-             ├─────────────────────────────────────────┐
-             │                                         │
-             │ Many                              Many  │
-             │                                         │
-             ▼                                         ▼
-    ┌─────────────────────────┐      ┌──────────────────────────────┐
-    │     Bookings (FK)       │      │      Matches                 │
-    ├─────────────────────────┤      ├──────────────────────────────┤
-    │ PK: booking_id (SERIAL) │      │ PK: match_id (SERIAL)        │
-    │ FK: user_id ─────┬──────┼──────┤ (References Users)           │
-    │ FK: match_id ────┼──────┼──────┤                              │
-    │    seat_number   │      │      │ (References Matches)         │
-    │    payment_status│      │      │    fixture                   │
-    │    total_cost    │      │      │    tournament_category       │
-    └─────────────────────────┘      │    base_ticket_price         │
-                                      │    match_status              │
-                                      └──────────────────────────────┘
-```
-
 ### Relationship Summary
 
 | Relationship           | Type           | Description                                                           |
